@@ -99,7 +99,7 @@
 
         <div class="flex-grow-1 p-4">
             <?php
-               $che =$_POST['chk'];
+               $chk =$_POST['chk'];
                
                if($chk == 'bmi'){
                echo "<center>BMI=".$_POST['w']/($_POST['h']*$_POST['h'])."</center>";
