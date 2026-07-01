@@ -85,6 +85,11 @@
                         </a>
                     </li>
                     <li class="nav-item mb-1">
+                        <a href="member.php" class="nav-link text-dark p-2">
+                            <i class="fa-solid fa-chart-line me-2 text-success"></i> สมาชิก
+                        </a>
+                    </li>
+                    <li class="nav-item mb-1">
                         <a href="profile.php" class="nav-link text-dark p-2">
                             <i class="fa-solid fa-gear me-2 text-secondary"></i> ผู้พัฒนา
                         </a>

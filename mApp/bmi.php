@@ -84,6 +84,11 @@
                         </a>
                     </li>
                     <li class="nav-item mb-1">
+                        <a href="member.php" class="nav-link text-dark p-2">
+                            <i class="fa-solid fa-chart-line me-2 text-success"></i> สมาชิก
+                        </a>
+                    </li>
+                    <li class="nav-item mb-1">
                         <a href="profile.php" class="nav-link text-dark p-2">
                             <i class="fa-solid fa-gear me-2 text-secondary"></i> ผู้พัฒนา
                         </a>
@@ -93,8 +98,12 @@
         </div>
 
         <div class="flex-grow-1 p-4">
-            <?php 
+            <?php
+               $che =$_POST['chk'];
+               
+               if($chk == 'bmi'){
                echo "<center>BMI=".$_POST['w']/($_POST['h']*$_POST['h'])."</center>";
+               }
             ?>
         <form name="1" action="bmi.php" method="POST">
            <table border="1" align="center" width="50%" >
@@ -107,6 +116,7 @@
                 <td><input type="text" id="h" name="h"></td>
              </tr>
              <tr>
+                <td><input type="text" id="chk" name="chk" value="bmi"></td>
                 <td><input type="submit" name="submit" value="กดสิ"></td>
              </tr>
            </table>
