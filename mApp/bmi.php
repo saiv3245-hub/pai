@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Siwakorn</title>
+    <title>Paisan</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -89,8 +89,8 @@
                         </a>
                     </li>
                     <li class="nav-item mb-1">
-                        <a href="profile.php" class="nav-link text-dark p-2">
-                            <i class="fa-solid fa-gear me-2 text-secondary"></i> ผู้พัฒนา
+                        <a href="contact.php" class="nav-link text-dark p-2">
+                            <i class="fa-solid fa-circle me-2 text-secondary"></i> ผู้พัฒนา
                         </a>
                     </li>
                 </ul>
@@ -99,35 +99,36 @@
 
         <div class="flex-grow-1 p-4">
             <?php
-               $chk =$_POST['chk'];
-               
-               if($chk == 'bmi'){
-               echo "<center>BMI=".$_POST['w']/($_POST['h']*$_POST['h'])."</center>";
-               }
+                $chk = $_POST['chk'];
+
+                if($chk == 'bmi'){
+                    echo "<center>BMI = ".$_POST['w']/($_POST['h']*$_POST['h'])."</center>";
+                }
+                
             ?>
-        <form name="1" action="bmi.php" method="POST">
-           <table border="1" align="center" width="50%" >
-             <tr>
-                <td>น้ำหนัก</td>
-                <td><input type="text" id="w" name="w"></td>
-             </tr>
-             <tr>
-                <td>ส่วนสูง</td>
-                <td><input type="text" id="h" name="h"></td>
-             </tr>
-             <tr>
-                <td><input type="text" id="chk" name="chk" value="bmi"></td>
-                <td><input type="submit" name="submit" value="กดสิ"></td>
-             </tr>
-           </table>
-        </form>
+            <form name="form1" action="bmi.php" method="POST">
+            <table border="1" align="center" width="80%">
+                <tr>
+                    <td>น้ำหนัก</td>
+                    <td><input type="text" id="w" name="w" ></td>
+                </tr>
+                <tr>
+                    <td>ส่วนสูง</td>
+                    <td><input type="text" id="h" name="h" ></td>
+                </tr>
+                <tr>
+                    <td><input type="hidden" id="chk" name="chk" value="bmi"></td>
+                    <td><input type="submit" name="Submit" value="ประมวลผล" /></td>
+                </tr>
+            </table>
+            </form>
         </div>
 
     </div>
 
-    <footer class="bg-danger text-white-50 text-center py-3 border-top mt-auto">
+    <footer class="bg-dark text-white-50 text-center py-3 border-top mt-auto">
         <div class="container">
-            <small>&copy; 2026 Infinitystone. All Rights Reserved.</small>
+            <small>&copy; 2026 Paisan.CS. All Rights Reserved.</small>
         </div>
     </footer>
 

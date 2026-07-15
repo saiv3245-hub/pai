@@ -1,9 +1,12 @@
+<?php
+    include "./connect/conn.php";
+?>
 <!DOCTYPE html>
 <html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Siwakorn</title>
+    <title>Paisan</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -89,8 +92,8 @@
                         </a>
                     </li>
                     <li class="nav-item mb-1">
-                        <a href="profile.php" class="nav-link text-dark p-2">
-                            <i class="fa-solid fa-gear me-2 text-secondary"></i> ผู้พัฒนา
+                        <a href="contact.php" class="nav-link text-dark p-2">
+                            <i class="fa-solid fa-circle me-2 text-secondary"></i> ผู้พัฒนา
                         </a>
                     </li>
                 </ul>
@@ -98,38 +101,111 @@
         </div>
 
         <div class="flex-grow-1 p-4">
-            
-      
-           <table border="1" align="center" width="50%" >
-            <tr>
-               <td>
-                  <?php
-                    if($_POST['chk'] == "member"){
-                        echo "หมายเลขบัตรประชาชน".$_POST['member_cid']."<br>";
-                        echo "ชื่อ".$_POST['member_fname']."<br>";
-                        echo "นามสกุล".$_POST['member_lname']."<br>";
-                        echo "วันเดือนปีเกิด".$_POST['member_birthday']."<br>";
-                        echo "อายุ".$_POST['member_age']."<br>";
-                        echo "เพศ".$_POST['member_sex']."<br>";
-                        echo "ที่อยู่".$_POST['member_address']."<br>";
-                        echo "ตำบล".$_POST['member_subdistric']."<br>";
-                        echo "อำเภอ".$_POST['member_distric']."<br>";
-                        echo "จังหวัด".$_POST['member_province']."<br>";
-                        echo "รหัสไปรษณีย์".$_POST['member_postcode']."<br>";
-                        echo "เบอร์โทร".$_POST['member_mobile']."<br>";
-                        echo "สถานะ".$_POST['member_status']."<br>";
-                    }
-                  ?>
-               </td>
-            </tr>
-           </table>
+                        <?php
+                            if($_POST['chk'] == "insert"){
+                                $member_cid = $_POST['member_cid'];
+                                $member_fname = $_POST['member_fname'];
+                                $member_lname = $_POST['member_lname'];
+                                $member_birthday = $_POST['member_birthday'];
+                                $member_age = $_POST['member_age'];
+                                $member_sex = $_POST['member_sex'];
+                                $member_address = $_POST['member_address'];
+                                $member_subdistric = $_POST['member_subdistric'];
+                                $member_distric = $_POST['member_distric'];
+                                $member_province = $_POST['member_province'];
+                                $member_postcode = $_POST['member_postcode'];
+                                $member_mobile = $_POST['member_mobile'];
+                                $member_status = $_POST['member_status'];
+
+                                $sql = "INSERT INTO member_std (member_cid, member_fname, member_lname, member_birthday, member_age, member_sex, member_address, member_subdistric, member_distric, member_province, member_postcode, member_mobile, member_status)";
+                                $sql.= "VALUES ('$member_cid', '$member_fname','$member_lname','$member_birthday','$member_age','$member_sex','$member_address','$member_subdistric','$member_distric','$member_province','$member_postcode','$member_mobile','$member_status')";
+
+                                if ($conn->query($sql) === TRUE) {
+                                   echo "<center><br><br><h5>บันทึกข้อมูลสำเร็จแล้ว</h5><br></center>";
+                                   echo "<center><h4>กรุณารอสักครู่...</h4></center>";
+                                   echo "<meta http-equiv='refresh' content='1; url=member.php'>";
+                                }else{
+                                   echo "<center><a href='member.php'><h5>ไม่สามารถบันทึกข้อมูลได้</h5></a></center>";
+                                } 
+                                $conn->close();
+                            }
+                        ?>
+            <table border="1" align="center" width="80%">
+                <tr>
+                    <td width="30%">บัตรประชาชน</td>
+                    <td width="70%"><?php echo $member_cid; ?></td>
+                </tr>
+                <tr>
+                    <td>ชื่อ</td>
+                    <td><?php echo $member_fname; ?></td>
+                </tr>
+                <tr>
+                    <td>นามสกุล</td>
+                    <td><?php echo $member_lname; ?></td>
+                </tr>
+                <tr>
+                    <td>วันเดือนปีเกิด</td>
+                    <td><?php echo $member_birthday; ?></td>
+                </tr>
+                <tr>
+                    <td>อายุ</td>
+                    <td><?php echo $member_age; ?></td>
+                </tr>
+                <tr>
+                    <td>เพศ</td>
+                    <td><?php if($member_sex == 'M'){echo "ชาย";}
+                              else if($member_sex == 'F'){echo "หญิง";}
+                              else if($member_sex == 'N'){echo "ไม่ระบุ";}
+                    ?></td>
+                </tr>
+                <tr>
+                    <td>ที่อยู่</td>
+                    <td><?php echo $member_address; ?></td>
+                </tr>
+                <tr>
+                    <td>ตำบล</td>
+                    <td><?php if($member_subdistric == 'sdt1'){echo "นครปฐม";}
+                              else if($member_subdistric == 'sdt2'){echo "หนองปากโลง";}
+                    ?></td>
+                </tr>
+                <tr>
+                    <td>อำเภอ</td>
+                    <td><?php if($member_distric == 'dt1'){echo "เมืองนครปฐม";}
+                              else if($member_distric == 'dt2'){echo "นครชัยศรี";}
+                              else if($member_distric == 'dt3'){echo "สามพราน";}
+                    ?></td>
+                </tr>
+                <tr>
+                    <td>จังหวัด</td>
+                    <td><?php if($member_province == 'pv1'){echo "กรุงเทพมหานคร";}
+                              else if($member_province == 'pv2'){echo "นครปฐม";}
+                              else if($member_province == 'pv3'){echo "ราชบุรี";}
+                    ?></td>
+                </tr>
+                <tr>
+                    <td>รหัสไปรษณีย์</td>
+                    <td><?php echo $member_postcode; ?></td>
+                </tr>
+                <tr>
+                    <td>เบอร์โทร</td>
+                    <td><?php echo $member_mobile; ?></td>
+                </tr>
+                <tr>
+                    <td>สถานะ</td>
+                    <td><?php if($member_status == 'S'){echo "โสด";}
+                              else if($member_status == 'M'){echo "สมรส";}
+                              else if($member_status == 'D'){echo "หย่าร้าง";}
+                    ?></td>
+                </tr>
+            </table>
+
         </div>
 
     </div>
 
-    <footer class="bg-danger text-white-50 text-center py-3 border-top mt-auto">
+    <footer class="bg-dark text-white-50 text-center py-3 border-top mt-auto">
         <div class="container">
-            <small>&copy; 2026 Infinitystone. All Rights Reserved.</small>
+            <small>&copy; 2026 Paisan.CS. All Rights Reserved.</small>
         </div>
     </footer>
 

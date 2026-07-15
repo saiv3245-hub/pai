@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Siwakorn</title>
+    <title>Paisan</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -89,8 +89,8 @@
                         </a>
                     </li>
                     <li class="nav-item mb-1">
-                        <a href="profile.php" class="nav-link text-dark p-2">
-                            <i class="fa-solid fa-gear me-2 text-secondary"></i> ผู้พัฒนา
+                        <a href="contact.php" class="nav-link text-dark p-2">
+                            <i class="fa-solid fa-circle me-2 text-secondary"></i> ผู้พัฒนา
                         </a>
                     </li>
                 </ul>
@@ -98,99 +98,106 @@
         </div>
 
         <div class="flex-grow-1 p-4">
-            
-        <form name="1" action="member_exc.php" method="POST">
-           <table border="1" align="center" width="50%" >
-            <tr>
-                <td>บัตรประชาชน</td>
-                <td><input type="number" id="member_cid" name="member_cid"></td>
-             </tr>
-            <tr>
-                <td>ชื่อ</td>
-                <td><input type="text" id="member_fname" name="member_fname"></td>
-             </tr>
-             <tr>
-                <td>นามสกุล</td>
-                <td><input type="text" id="member_lname" name="member_lname"></td>
-             </tr>
-             <tr>
-                <td>วันเดือนปีเกิด</td>
-                <td><input type="date" id="member_birthday" name="member_birthday"></td>
-             </tr>
-             <tr>
-                <td>อายุ</td>
-                <td><input type="number" id="member_age" name="member_age"></td>
-             </tr>
-             <tr>
-                <td>เพศ</td>
-                <td><input type="radio" id="member_sex" name="member_sex" value="M" >
-                    <label for='M'>ชาย</label><br>
-                    <input type="radio" id="member_sex" name="member_sex" value="W">
-                    <label for='W'>หญิง</label><br>
-                    <input type="radio" id="member_sex" name="member_sex" value="N">
-                    <label for='N'>ไม่ระบุ</label><br>
-                </td>
-             </tr>
-             <tr>
-                <td>ที่อยู่</td>
-                <td><textarea id="member_address" name="member_address" row="5" colum="3"></textarea></td>
-             </tr>
-             <tr>
-                <td>ตำบล</td>
-                <td><select id="member_subdistric" name="member_subdistric">
-                         <option value="sdt1">นครปฐม</option>
-                         <option value="sdt2">หนองปากโลง</option>
-                    </select>
-                </td>
-             </tr>
-             <tr>
-                <td>อำเภอ</td>
-                <td><select id="member_distric" name="member_distric">
-                         <option value="sdt1">เมืองนครปฐม</option>
-                         <option value="sdt2">สามพาน</option>
-                    </select>
-                </td>
-             </tr>
-             <tr>
-                <td>จังหวัด</td>
-                <td><select id="member_province" name="member_province">
-                         <option value="sdt1">นครปฐม</option>
-                         <option value="sdt2">ราชบุรี</option>
-                    </select>
-                </td>
-             </tr>
-             <tr>
-                <td>รหัสไปรษณีย์</td>
-                <td><input type="text" id="member_postcode" name="member_postcode"></td>
-             </tr>
-             <tr>
-                <td>เบอร์โทร</td>
-                <td><input type="text" id="member_mobile" name="member_mobile"></td>
-             </tr>
-             <tr>
-                <td>สถานะ</td>
-                <td>
-                    <input type="radio" id="member_status" name="member_status" value="S" >
-                    <label for='S'>โสด</label><br>
-                    <input type="radio" id="member_status" name="member_status" value="M">
-                    <label for='M'>สมรส</label><br>
-                    <input type="radio" id="member_status" name="member_status" value="D">
-                    <label for='D'>หย่าร้าง</label><br>
-                </td>
-             </tr>
-             <tr>
-                <td><input type="text" id="chk" name="chk" value="member"></td>
-                <td><input type="submit" name="submit" value="กดสิ"></td>
-             </tr>
-           </table>
-        </form>
+
+            <form name="form1" action="member_exc.php" method="POST">
+            <table border="1" align="center" width="80%">
+                <tr>
+                    <td>บัตรประชาชน</td>
+                    <td><input type="text" id="member_cid" name="member_cid" ></td>
+                </tr>
+                <tr>
+                    <td>ชื่อ</td>
+                    <td><input type="text" id="member_fname" name="member_fname" ></td>
+                </tr>
+                <tr>
+                    <td>นามสกุล</td>
+                    <td><input type="text" id="member_lname" name="member_lname" ></td>
+                </tr>
+                <tr>
+                    <td>วันเดือนปีเกิด</td>
+                    <td><input type="date" id="member_birthday" name="member_birthday" ></td>
+                </tr>
+                <tr>
+                    <td>อายุ</td>
+                    <td><input type="number" id="member_age" name="member_age" ></td>
+                </tr>
+                <tr>
+                    <td>เพศ</td>
+                    <td>
+                        <input type="radio" id="member_sex" name="member_sex" value="M" >
+                        <label for="M">ชาย</label><br>
+                        <input type="radio" id="member_sex" name="member_sex" value="F">
+                        <label for="F">หญิง</label><br>
+                        <input type="radio" id="member_sex" name="member_sex" value="N">
+                        <label for="N">ไม่ระบุ</label><br>
+                    </td>
+                </tr>
+                <tr>
+                    <td>ที่อยู่</td>
+                    <td><textarea id="member_address" name="member_address" rows="5" cols="30" ></textarea></td>
+                </tr>
+                <tr>
+                    <td>ตำบล</td>
+                    <td>
+                        <select id="member_subdistric" name="member_subdistric" >
+                            <option value="sdt1">นครปฐม</option>
+                            <option value="sdt2">หนองปากโลง</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>อำเภอ</td>
+                    <td>
+                        <select id="member_distric" name="member_distric" >
+                            <option value="dt1">เมืองนครปฐม</option>
+                            <option value="dt2">นครชัยศรี</option>
+                            <option value="dt3">สามพราน</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>จังหวัด</td>
+                    <td>
+                        <select id="member_province" name="member_province" >
+                            <option value="pv1">กรุงเทพมหานคร</option>
+                            <option value="pv2">นครปฐม</option>
+                            <option value="pv3">ราชบุรี</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>รหัสไปรษณีย์</td>
+                    <td><input type="text" id="member_postcode" name="member_postcode" ></td>
+                </tr>
+                <tr>
+                    <td>เบอร์โทร</td>
+                    <td><input type="text" id="member_mobile" name="member_mobile" ></td>
+                </tr>
+                <tr>
+                    <td>สถานะ</td>
+                    <td>
+                        <input type="radio" id="member_status" name="member_status" value="S" >
+                        <label for="M">โสด</label><br>
+                        <input type="radio" id="member_status" name="member_status" value="M">
+                        <label for="M">สมรส</label><br>
+                        <input type="radio" id="member_status" name="member_status" value="D">
+                        <label for="M">หย่าร้าง</label><br>
+                    </td>
+
+                </tr>
+                <tr>
+                    <td><input type="hidden" id="chk" name="chk" value="insert"></td>
+                    <td><input type="submit" name="Submit" value="ประมวลผล" /></td>
+                </tr>
+            </table>
+            </form>
         </div>
 
     </div>
 
-    <footer class="bg-danger text-white-50 text-center py-3 border-top mt-auto">
+    <footer class="bg-dark text-white-50 text-center py-3 border-top mt-auto">
         <div class="container">
-            <small>&copy; 2026 Infinitystone. All Rights Reserved.</small>
+            <small>&copy; 2026 Paisan.CS. All Rights Reserved.</small>
         </div>
     </footer>
 

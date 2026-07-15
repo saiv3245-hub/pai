@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Siwakorn</title>
+    <title>Paisan</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -89,8 +89,8 @@
                         </a>
                     </li>
                     <li class="nav-item mb-1">
-                        <a href="profile.php" class="nav-link text-dark p-2">
-                            <i class="fa-solid fa-gear me-2 text-secondary"></i> ผู้พัฒนา
+                        <a href="contact.php" class="nav-link text-dark p-2">
+                            <i class="fa-solid fa-circle me-2 text-secondary"></i> ผู้พัฒนา
                         </a>
                     </li>
                 </ul>
@@ -98,19 +98,18 @@
         </div>
 
         <div class="flex-grow-1 p-4">
-           <table border="1" align="center" width="50%" >
-             <tr>
-                <td><img src="img/f.png" ></td>
-             </tr>
-             
-           </table>
+            <table border="1" align="center" width="80%">
+                <tr>
+                    <td><img src="./img/luffy-gear-5.png"></td>
+                </tr>
+            </table>
         </div>
 
     </div>
 
-    <footer class="bg-danger text-white-50 text-center py-3 border-top mt-auto">
+    <footer class="bg-dark text-white-50 text-center py-3 border-top mt-auto">
         <div class="container">
-            <small>&copy; 2026 Infinitystone. All Rights Reserved.</small>
+            <small>&copy; 2026 Paisan.CS. All Rights Reserved.</small>
         </div>
     </footer>
 
