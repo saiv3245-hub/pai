@@ -1,0 +1,97 @@
+File create -> conn.php
+<?php
+	$hostname = "localhost";
+	$username = "root"; 
+	$password = "12345678"; 
+	$database = "database_name";
+
+	$conn =  new mysqli($hostname, $username, $password, $database) or trigger_error(mysql_error(),E_USER_ERROR);
+	$conn = mysqli_connect($hostname, $username, $password, $database) or die("Error: " . mysqli_error($con));
+
+	mysqli_query($conn, "SET NAMES 'utf8' ");
+
+	if ($conn->connect_error) {
+	  die("Connection failed: " . $conn->connect_error);
+	}
+?>
+
+call -> database connect
+
+include "./connect/conn.php";
+
+
+<?php
+    if($_POST['chk'] == "insert"){
+
+        $field1 = $_POST['field1'];
+        $field2 = $_POST['field2'];
+        $field3 = $_POST['field3'];
+
+        $sql = "INSERT INTO table_name (field1, field2, field3)";
+        $sql.= "VALUES ('$field1', '$field2','$field3')";
+
+        if ($conn->query($sql) === TRUE) {
+            echo "<center><br><br><h5>บันทึกข้อมูลสำเร็จแล้ว</h5><br></center>";
+            echo "<center><h4>กรุณารอสักครู่...</h4></center>";
+            echo "<meta http-equiv='refresh' content='1; url=target.php'>";
+        }else{
+            echo "<center><a href='target.php'><h5>ไม่สามารถบันทึกข้อมูลได้</h5></a></center>";
+        } 
+        $conn->close();
+    }
+?>
+
+<?php
+    if($_POST['chk'] == "update"){
+
+        $field1 = $_POST['field1'];
+        $field2 = $_POST['field2'];
+        $field3 = $_POST['field3'];
+
+        $sql = "UPDATE table_name SET field2 = '$field2', field3 = '$field3'";
+        $sql.= " WHERE field1 = '$field1'";
+       
+        if ($conn->query($sql) === TRUE) {
+            echo "<center><br><br><h5>บันทึกแก้ไขข้อมูลสำเร็จแล้ว</h5><br></center>";
+            echo "<center><h4>กรุณารอสักครู่...</h4></center>";
+            echo "<meta http-equiv='refresh' content='1; url=target.php'>";
+        }else{
+            echo "<center><a href='target.php'><h5>ไม่สามารถบันทึกแก้ไขข้อมูลได้</h5></a></center>";
+        } 
+        $conn->close();
+
+    }
+?>
+
+<?php
+    if($_GET['chk'] == "delete"){
+        $field1 = $_GET['field1'];
+
+        $sql = "DELETE FROM table_name WHERE md5(field1) = '$field1'";
+        
+        if ($conn->query($sql) === TRUE) {
+            echo "<center><br><br><h5>ลบข้อมูลสำเร็จแล้ว</h5><br></center>";
+            echo "<center><h4>กรุณารอสักครู่...</h4></center>";
+            echo "<meta http-equiv='refresh' content='1; url=target.php'>";
+        }else{
+            echo "<center><a href='target.php'><h5>ไม่สามารถลบข้อมูลได้</h5></a></center>";
+        } 
+        $conn->close();
+    }
+?>
+
+<?php
+	$field = $_POST['field'];
+	$sql = "SELECT * FROM table_name WHERE field = '$field'";
+	$result = $conn->query($sql);
+	if ($result->num_rows > 0) {
+		While($row = $result->fetch_assoc()) {
+        		$field1 = $row['field1'];
+        		$field2 = $row['field2'];
+        		$field3 = $row['field3'];
+		}
+	} else {
+        	echo "ไม่พบข้อมูล";
+    	}
+	$conn->close();
+?>
